@@ -1,0 +1,14 @@
+{
+  "id": "lan-party/pong",
+  "name": "Pong",
+  "description": "A fast, first-to-score paddle duel.",
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "teams": "none",
+  "tickRate": 30,
+  "displayMode": "shared-arena",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "winningScore", "label": "Winning score", "type": "number", "default": 7, "min": 3, "max": 15, "step": 1 }
+  ]
+}
