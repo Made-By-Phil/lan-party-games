@@ -112,6 +112,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/letter-chain"
+    },
+    {
+      "id": "lan-party/poker",
+      "name": "Texas Hold’em",
+      "description": "Build the best five-card hand and take the pot.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/poker"
     }
   ]
 }
