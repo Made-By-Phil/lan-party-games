@@ -1,11 +1,33 @@
 {
   "id": "lan-party/blackjack",
   "name": "Blackjack",
-  "description": "Beat the dealer over five quick hands.",
+  "description": "Beat the dealer over a few quick hands. Bots can fill the table.",
   "minPlayers": 1,
   "maxPlayers": 7,
   "teams": "none",
   "tickRate": 0,
   "displayMode": "device",
-  "engine": "^0.1.0"
+  "engine": "^0.1.0",
+  "settings": [
+    {
+      "key": "hands",
+      "label": "Hands",
+      "type": "number",
+      "default": 5,
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "help": "How many hands before final standings"
+    },
+    {
+      "key": "bots",
+      "label": "Bots",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "help": "Fill empty seats \u2014 they play, but never score party points"
+    }
+  ]
 }

@@ -50,6 +50,21 @@ jobs:
             node ../lan-party/src/cli.ts validate "$dir"
           done < /tmp/subdirs.txt
 
+      - name: Game unit tests
+        working-directory: games-repo
+        run: |
+          npm ci
+          npm test
+
+      # Not blocking yet: party-cards and splix have pre-existing type errors.
+      # `validate` cannot catch these — esbuild strips types without checking
+      # them — which is exactly why this step is worth having. Make it blocking
+      # (drop continue-on-error) once those two are clean.
+      - name: Typecheck games
+        working-directory: games-repo
+        continue-on-error: true
+        run: npx tsc --noEmit
+
       - name: Every game folder is listed in games.json
         working-directory: games-repo
         run: |

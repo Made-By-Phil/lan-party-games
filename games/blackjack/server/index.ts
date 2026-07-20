@@ -2,23 +2,25 @@
 // chips, open cards, dealer hits to 16 / stands on all 17s.
 
 import type { GameContext, GameServer } from "lan-party/sdk";
-import { buildShoe, handValue, isBlackjack, type Card } from "./cards.ts";
+import { buildShoe, handValue, isBlackjack, type Card } from "../cards.ts";
+import { botSeats, decideBet, decideMove, isBot, playerPoints } from "./bots.ts";
 import {
   BET_OPTIONS,
   type HandResult,
   type Phase,
   type PublicState,
   type SeatStatus,
-} from "./types.ts";
+} from "../types.ts";
 
-const TOTAL_HANDS = 5;
 const START_CHIPS = 100;
+const MAX_SEATS = 7; // matches maxPlayers in game.json
 const MIN_BET = 5;
 const DECKS = 4;
 const RESHUFFLE_BELOW = 52; // rebuild the shoe before a deal when it runs low
 const BET_MS = 20_000;
 const TURN_MS = 25_000;
 const DEALER_STEP_MS = 700; // pacing between dealer draws
+const BOT_STEP_MS = 900; // bots pause so the table can follow their play
 const PAYOUT_MS = 3_500; // how long the per-hand results stay up
 const RESULTS_MS = 5_000; // final standings before ctx.end
 
@@ -36,9 +38,11 @@ interface Seat {
 }
 
 export default function createGame(ctx: GameContext): GameServer {
-  const seats: Seat[] = ctx.players.map((p) => ({
-    id: p.id,
-    name: p.name,
+  const TOTAL_HANDS = ctx.settings.hands as number;
+
+  const newSeat = (id: string, name: string): Seat => ({
+    id,
+    name,
     chips: START_CHIPS,
     bet: 0,
     cards: [],
@@ -47,7 +51,15 @@ export default function createGame(ctx: GameContext): GameServer {
     result: null,
     net: 0,
     connected: true,
-  }));
+  });
+
+  // Humans take their seats first; bots fill what's left, up to the number the
+  // party asked for. Seat order is the play order, so bots sit after players.
+  const seats: Seat[] = ctx.players.map((p) => newSeat(p.id, p.name));
+  const free = Math.max(0, MAX_SEATS - seats.length);
+  for (const b of botSeats(ctx.settings.bots as number, free)) {
+    seats.push(newSeat(b.id, b.name));
+  }
 
   let phase: Phase = "betting";
   let hand = 1;
@@ -108,6 +120,12 @@ export default function createGame(ctx: GameContext): GameServer {
     for (const s of seats) {
       if (s.status === "betting" && !s.connected) placeBet(s, MIN_BET);
     }
+    // Bots decide immediately — nobody is waiting on them to tap a button.
+    for (const s of seats) {
+      if (s.status === "betting" && isBot(s.id)) {
+        placeBet(s, decideBet(s.chips, BET_OPTIONS));
+      }
+    }
   }
 
   function placeBet(s: Seat, amount: number): void {
@@ -154,7 +172,23 @@ export default function createGame(ctx: GameContext): GameServer {
     armTurnTimer(s);
   }
 
+  /**
+   * Hand the turn to whoever is up. A bot thinks on a short timer; a human gets
+   * the turn clock. Either way the move goes through applyTurnAction, so there
+   * is no separate bot path to diverge from the rules.
+   */
   function armTurnTimer(s: Seat): void {
+    if (isBot(s.id)) {
+      deadline = Date.now() + BOT_STEP_MS;
+      setTimer(BOT_STEP_MS, () => {
+        if (phase !== "turns" || seats[turnIdx] !== s || s.status !== "playing") return;
+        const upcard = dealerCards[0]!;
+        const canDouble = s.cards.length === 2 && s.chips >= s.bet;
+        applyTurnAction(s, decideMove(s.cards, upcard, canDouble));
+        ctx.update();
+      });
+      return;
+    }
     deadline = Date.now() + TURN_MS;
     setTimer(TURN_MS, () => {
       if (phase === "turns" && seats[turnIdx] === s && s.status === "playing") {
@@ -163,6 +197,35 @@ export default function createGame(ctx: GameContext): GameServer {
         ctx.update();
       }
     });
+  }
+
+  /** The rules for one turn decision. Reached by a player action or by a bot. */
+  function applyTurnAction(seat: Seat, type: "hit" | "stand" | "double"): void {
+    if (type === "hit") {
+      seat.cards.push(draw());
+      const { total } = handValue(seat.cards);
+      if (total > 21) {
+        seat.status = "busted";
+        advanceTurn();
+      } else if (total === 21) {
+        seat.status = "stood"; // nothing left to decide
+        advanceTurn();
+      } else {
+        armTurnTimer(seat); // fresh clock for the next decision
+      }
+    } else if (type === "stand") {
+      seat.status = "stood";
+      advanceTurn();
+    } else if (type === "double") {
+      // Only as the first decision, and only if they can cover the raise.
+      if (seat.cards.length !== 2 || seat.chips < seat.bet) return;
+      seat.chips -= seat.bet;
+      seat.bet *= 2;
+      seat.doubled = true;
+      seat.cards.push(draw());
+      seat.status = handValue(seat.cards).total > 21 ? "busted" : "stood";
+      advanceTurn();
+    }
   }
 
   function startDealer(): void {
@@ -246,8 +309,8 @@ export default function createGame(ctx: GameContext): GameServer {
     deadline = Date.now() + RESULTS_MS;
     setTimer(RESULTS_MS, () => {
       ended = true;
-      const pointsByPlayer: Record<string, number> = {};
-      for (const s of seats) pointsByPlayer[s.id] = Math.max(0, s.chips - START_CHIPS);
+      // Bots rank in the standings below, but score nothing in the party ledger.
+      const pointsByPlayer = playerPoints(seats, START_CHIPS);
       const top = Math.max(...seats.map((s) => s.chips));
       const winners = seats.filter((s) => s.chips === top);
       const summary =
@@ -291,30 +354,8 @@ export default function createGame(ctx: GameContext): GameServer {
       const current = seats[turnIdx];
       if (!current || current.id !== playerId || current.status !== "playing") return;
 
-      if (type === "hit") {
-        seat.cards.push(draw());
-        const { total } = handValue(seat.cards);
-        if (total > 21) {
-          seat.status = "busted";
-          advanceTurn();
-        } else if (total === 21) {
-          seat.status = "stood"; // nothing left to decide
-          advanceTurn();
-        } else {
-          armTurnTimer(seat); // fresh clock for the next decision
-        }
-      } else if (type === "stand") {
-        seat.status = "stood";
-        advanceTurn();
-      } else if (type === "double") {
-        // Only as the first decision, and only if they can cover the raise.
-        if (seat.cards.length !== 2 || seat.chips < seat.bet) return;
-        seat.chips -= seat.bet;
-        seat.bet *= 2;
-        seat.doubled = true;
-        seat.cards.push(draw());
-        seat.status = handValue(seat.cards).total > 21 ? "busted" : "stood";
-        advanceTurn();
+      if (type === "hit" || type === "stand" || type === "double") {
+        applyTurnAction(seat, type);
       }
     },
 
