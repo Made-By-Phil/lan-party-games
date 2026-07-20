@@ -1,0 +1,14 @@
+{
+  "id": "lan-party/splix",
+  "name": "Neon Claim",
+  "description": "Leave your turf, close the loop, and claim the grid.",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 10,
+  "displayMode": "shared-arena",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "roundSeconds", "label": "Round length", "help": "How long players have to claim territory.", "type": "number", "default": 150, "min": 60, "max": 300, "step": 30 }
+  ]
+}
