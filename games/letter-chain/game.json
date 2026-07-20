@@ -1,0 +1,15 @@
+{
+  "id": "lan-party/letter-chain",
+  "name": "Letter Chain",
+  "description": "Keep the category chain alive — unique words only, and every turn starts with the last letter.",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "category", "label": "Category", "type": "select", "default": "countries", "options": [{ "value": "countries", "label": "Countries" }, { "value": "animals", "label": "Animals" }, { "value": "foods", "label": "Foods" }] },
+    { "key": "turnSeconds", "label": "Turn time", "help": "Fail to answer before time is up and you are eliminated.", "type": "number", "default": 15, "min": 8, "max": 40, "step": 1 }
+  ]
+}
