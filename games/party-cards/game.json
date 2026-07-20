@@ -1,0 +1,17 @@
+{
+  "id": "lan-party/party-cards",
+  "name": "Prompt Party",
+  "description": "Pair the wildest card with the prompt. Judge mode or group vote.",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "format", "label": "Format", "help": "Choose a judging format before the game starts.", "type": "select", "default": "choice", "options": [
+      { "value": "choice", "label": "Party chooses" }, { "value": "judge", "label": "Rotating judge" }, { "value": "vote", "label": "Everyone votes" }
+    ] },
+    { "key": "rounds", "label": "Rounds", "help": "How many prompts to play.", "type": "number", "default": 5, "min": 3, "max": 10, "step": 1 }
+  ]
+}

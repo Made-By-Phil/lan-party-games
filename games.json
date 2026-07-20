@@ -32,6 +32,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/splix"
+    },
+    {
+      "id": "lan-party/party-cards",
+      "name": "Prompt Party",
+      "description": "Pair the wildest card with the prompt. Judge mode or group vote.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/party-cards"
     }
   ]
 }
