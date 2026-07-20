@@ -64,6 +64,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/hearts"
+    },
+    {
+      "id": "lan-party/battleships",
+      "name": "Battleships",
+      "description": "Place your fleet, hunt their ships, and sink them first.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/battleships"
     }
   ]
 }
