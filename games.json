@@ -80,6 +80,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/checkers"
+    },
+    {
+      "id": "lan-party/pong",
+      "name": "Pong",
+      "description": "A fast, first-to-score paddle duel.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/pong"
     }
   ]
 }
