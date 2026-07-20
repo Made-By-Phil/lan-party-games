@@ -48,6 +48,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/dots-boxes"
+    },
+    {
+      "id": "lan-party/reversi",
+      "name": "Reversi",
+      "description": "Trap discs, flip the board, and own the most squares.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/reversi"
     }
   ]
 }

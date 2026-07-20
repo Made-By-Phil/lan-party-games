@@ -1,0 +1,14 @@
+{
+  "id": "lan-party/reversi",
+  "name": "Reversi",
+  "description": "Trap discs, flip the board, and own the most squares.",
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "turnSeconds", "label": "Turn time", "help": "A legal move is played automatically when time expires.", "type": "number", "default": 30, "min": 10, "max": 60, "step": 5 }
+  ]
+}
