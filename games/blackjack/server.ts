@@ -2,7 +2,7 @@
 // chips, open cards, dealer hits to 16 / stands on all 17s.
 
 import type { GameContext, GameServer } from "lan-party/sdk";
-import { buildShoe, handValue, isBlackjack, type Card } from "../cards.ts";
+import { buildShoe, handValue, isBlackjack, type Card } from "./cards.ts";
 import { botSeats, decideBet, decideMove, isBot, playerPoints } from "./bots.ts";
 import {
   BET_OPTIONS,
@@ -10,7 +10,7 @@ import {
   type Phase,
   type PublicState,
   type SeatStatus,
-} from "../types.ts";
+} from "./types.ts";
 
 const START_CHIPS = 100;
 const MAX_SEATS = 7; // matches maxPlayers in game.json

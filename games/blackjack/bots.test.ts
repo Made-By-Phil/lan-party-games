@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Card } from "../cards.ts";
+import type { Card } from "./cards.ts";
 import { botSeats, decideBet, decideMove, isBot, playerPoints } from "./bots.ts";
 
 /** Cards are only ever read for rank here, so the suit is arbitrary. */

@@ -8,7 +8,7 @@
 // Everything is a pure function of the visible table, so the interesting cases
 // are testable without a host, a socket, or a timer.
 
-import { handValue, type Card } from "../cards.ts";
+import { handValue, type Card } from "./cards.ts";
 
 /** Bot ids are namespaced so they can never collide with a player's token. */
 export const BOT_PREFIX = "bot:";
