@@ -1,0 +1,16 @@
+{
+  "id": "lan-party/hangman",
+  "name": "Hangman",
+  "description": "Work together to uncover a secret word before the sketch is complete.",
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "topic", "label": "Topic", "type": "select", "default": "mixed", "options": [{ "value": "mixed", "label": "Mixed bag" }, { "value": "places", "label": "Places" }, { "value": "things", "label": "Things" }, { "value": "movies", "label": "Movies" }] },
+    { "key": "turnSeconds", "label": "Turn time", "help": "A missed turn passes to the next player.", "type": "number", "default": 20, "min": 10, "max": 45, "step": 5 },
+    { "key": "mistakes", "label": "Mistakes allowed", "type": "number", "default": 6, "min": 4, "max": 10, "step": 1 }
+  ]
+}
