@@ -24,6 +24,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/bomberman"
+    },
+    {
+      "id": "lan-party/splix",
+      "name": "Neon Claim",
+      "description": "Leave your turf, close the loop, and claim the grid.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/splix"
     }
   ]
 }
