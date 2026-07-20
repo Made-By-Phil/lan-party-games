@@ -1,0 +1,29 @@
+{
+  "$comment": "Curated game index for lan-party. `subdir` selects a game from the repo tarball.",
+  "games": [
+    {
+      "id": "lan-party/trivia",
+      "name": "Trivia",
+      "description": "Ten questions, fastest correct answers score big.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/trivia"
+    },
+    {
+      "id": "lan-party/blackjack",
+      "name": "Blackjack",
+      "description": "Beat the dealer over five quick hands.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/blackjack"
+    },
+    {
+      "id": "lan-party/bomberman",
+      "name": "Boom Grid",
+      "description": "Drop bombs, grab power-ups, be the last one standing.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/bomberman"
+    }
+  ]
+}

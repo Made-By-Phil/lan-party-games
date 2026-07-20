@@ -1,0 +1,69 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out games
+        uses: actions/checkout@v4
+        with:
+          path: games-repo
+
+      # lan-party is not published to npm yet, and its dist/ is gitignored, so
+      # the engine is built from source rather than installed.
+      - name: Check out lan-party
+        uses: actions/checkout@v4
+        with:
+          repository: Made-By-Phil/lan-party
+          path: lan-party
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install engine deps
+        working-directory: lan-party
+        run: npm ci
+
+      - name: Every game in games.json exists and validates
+        working-directory: games-repo
+        run: |
+          set -euo pipefail
+          node -e '
+            const idx = require("./games.json");
+            for (const g of idx.games) {
+              if (!g.subdir) { console.error(`${g.id}: no subdir`); process.exit(1); }
+              console.log(g.subdir);
+            }
+          ' > /tmp/subdirs.txt
+          # read -r line by line rather than word-splitting a variable: shells
+          # disagree about splitting on newlines, and a path may contain spaces.
+          while IFS= read -r dir; do
+            [ -n "$dir" ] || continue
+            echo "── validating $dir"
+            test -f "$dir/game.json" || { echo "missing $dir/game.json"; exit 1; }
+            node ../lan-party/src/cli.ts validate "$dir"
+          done < /tmp/subdirs.txt
+
+      - name: Every game folder is listed in games.json
+        working-directory: games-repo
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("fs");
+            const listed = new Set(require("./games.json").games.map(g => g.subdir));
+            const onDisk = fs.readdirSync("games", { withFileTypes: true })
+              .filter(e => e.isDirectory())
+              .map(e => `games/${e.name}`);
+            const missing = onDisk.filter(d => !listed.has(d));
+            if (missing.length) {
+              console.error("not listed in games.json: " + missing.join(", "));
+              process.exit(1);
+            }
+            console.log(`${onDisk.length} game(s), all listed`);
+          '
