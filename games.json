@@ -88,6 +88,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/pong"
+    },
+    {
+      "id": "lan-party/pictionary",
+      "name": "Pictionary",
+      "description": "Draw the secret prompt while everyone races to guess it.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/pictionary"
     }
   ]
 }

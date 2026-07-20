@@ -1,0 +1,15 @@
+{
+  "id": "lan-party/pictionary",
+  "name": "Pictionary",
+  "description": "Draw the secret prompt while everyone races to guess it.",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "rounds", "label": "Rounds", "type": "number", "default": 1, "min": 1, "max": 3, "step": 1 },
+    { "key": "drawSeconds", "label": "Drawing time", "type": "number", "default": 75, "min": 30, "max": 120, "step": 15 }
+  ]
+}

@@ -1,0 +1,2 @@
+export const PROMPTS = ["castle", "rainbow", "volcano", "pirate ship", "telescope", "ice cream", "roller coaster", "jellyfish", "campfire", "robot", "snowman", "toothbrush", "helicopter", "watering can", "treasure map", "skateboard", "fireworks", "octopus", "birthday cake", "space rocket"];
+export const normaliseGuess = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, " ").trim();
