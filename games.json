@@ -104,6 +104,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/hangman"
+    },
+    {
+      "id": "lan-party/letter-chain",
+      "name": "Letter Chain",
+      "description": "Keep the category chain alive — unique words only, and every turn starts with the last letter.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/letter-chain"
     }
   ]
 }
