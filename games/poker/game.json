@@ -1,0 +1,18 @@
+{
+  "id": "lan-party/poker",
+  "name": "Texas Hold’em",
+  "description": "Build the best five-card hand and take the pot.",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "startingChips", "label": "Starting chips", "type": "number", "default": 50, "min": 20, "max": 200, "step": 10 },
+    { "key": "smallBlind", "label": "Small blind", "type": "number", "default": 1, "min": 1, "max": 10, "step": 1 },
+    { "key": "bigBlind", "label": "Big blind", "type": "number", "default": 2, "min": 2, "max": 20, "step": 1 },
+    { "key": "hands", "label": "Hands", "type": "number", "default": 6, "min": 3, "max": 12, "step": 1 },
+    { "key": "turnSeconds", "label": "Turn time", "help": "Players who time out fold automatically.", "type": "number", "default": 25, "min": 10, "max": 60, "step": 5 }
+  ]
+}

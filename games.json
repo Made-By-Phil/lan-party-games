@@ -64,6 +64,70 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/hearts"
+    },
+    {
+      "id": "lan-party/battleships",
+      "name": "Battleships",
+      "description": "Place your fleet, hunt their ships, and sink them first.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/battleships"
+    },
+    {
+      "id": "lan-party/checkers",
+      "name": "Checkers",
+      "description": "Jump, crown kings, and clear the board.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/checkers"
+    },
+    {
+      "id": "lan-party/pong",
+      "name": "Pong",
+      "description": "A fast, first-to-score paddle duel.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/pong"
+    },
+    {
+      "id": "lan-party/pictionary",
+      "name": "Pictionary",
+      "description": "Draw the secret prompt while everyone races to guess it.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/pictionary"
+    },
+    {
+      "id": "lan-party/hangman",
+      "name": "Hangman",
+      "description": "Work together to uncover a secret word before the sketch is complete.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/hangman"
+    },
+    {
+      "id": "lan-party/letter-chain",
+      "name": "Letter Chain",
+      "description": "Keep the category chain alive — unique words only, and every turn starts with the last letter.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/letter-chain"
+    },
+    {
+      "id": "lan-party/poker",
+      "name": "Texas Hold’em",
+      "description": "Build the best five-card hand and take the pot.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/poker"
+    },
+    {
+      "id": "lan-party/charades",
+      "name": "Charades",
+      "description": "Act it out. No words, no sounds, no mercy.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/charades"
     }
   ]
 }
