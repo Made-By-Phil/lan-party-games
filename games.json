@@ -96,6 +96,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/pictionary"
+    },
+    {
+      "id": "lan-party/hangman",
+      "name": "Hangman",
+      "description": "Work together to uncover a secret word before the sketch is complete.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/hangman"
     }
   ]
 }
