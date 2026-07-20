@@ -1,5 +1,5 @@
 import type { GameClientProps } from "lan-party/sdk";
-import { PartyState, Scoreboard, SubmissionList, Timer } from "./ui.tsx";
+import { Scoreboard, SubmissionList, Timer, type PartyState } from "./ui.tsx";
 import "./styles.css";
 
 export default function PromptPartyClient({ game }: GameClientProps) {

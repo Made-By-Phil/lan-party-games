@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Card } from "./cards.ts";
-import { botSeats, decideBet, decideMove, isBot, playerPoints } from "./bots.ts";
+import type { Card } from "../games/blackjack/cards.ts";
+import { botSeats, decideBet, decideMove, isBot, playerPoints } from "../games/blackjack/bots.ts";
 
 /** Cards are only ever read for rank here, so the suit is arbitrary. */
 const c = (r: string): Card => ({ r, s: "♠" });

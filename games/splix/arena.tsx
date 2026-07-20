@@ -4,7 +4,7 @@ export const COLORS = ["#39d7ff", "#ff5d7a", "#72ea91", "#ffd34f", "#ba88ff", "#
 
 export interface SplixState {
   w?: number; h?: number; land?: number[]; trails?: number[];
-  riders?: { id: string; x: number; y: number; dir: string; alive: boolean; seat: number }[];
+  riders?: { id: string; x: number; y: number; dir: string; alive: boolean; seat: number; knockouts?: number }[];
 }
 
 export const SplixArena = ({ state, names }: { state: SplixState; names: Record<string, string> }) => {

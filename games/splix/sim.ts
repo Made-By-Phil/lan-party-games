@@ -48,7 +48,7 @@ export const createSim = (roster: ReadonlyArray<{ id: string; name: string }>): 
   const riders = roster.map((player, seat) => {
     const [x, y] = SPAWNS[seat]!;
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) land[indexOf(x + dx, y + dy)] = seat;
-    return { ...player, seat, x, y, dir: seat % 2 ? "left" : "right", queuedDir: null, alive: true, respawnMs: 0, knockouts: 0 };
+    return { ...player, seat, x, y, dir: (seat % 2 ? "left" : "right") as Dir, queuedDir: null, alive: true, respawnMs: 0, knockouts: 0 };
   });
   return { land, trails, riders, spawns: SPAWNS };
 };
