@@ -1,0 +1,15 @@
+{
+  "id": "lan-party/battleships",
+  "name": "Battleships",
+  "description": "Place your fleet, hunt their ships, and sink them first.",
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "boardSize", "label": "Board size", "help": "Smaller boards make a quicker game.", "type": "select", "default": "8", "options": [{ "value": "8", "label": "Quick (8 × 8)" }, { "value": "10", "label": "Classic (10 × 10)" }] },
+    { "key": "turnSeconds", "label": "Turn time", "help": "A shot is fired automatically when time expires.", "type": "number", "default": 30, "min": 10, "max": 60, "step": 5 }
+  ]
+}
