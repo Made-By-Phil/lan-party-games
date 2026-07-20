@@ -1,0 +1,17 @@
+{
+  "id": "lan-party/dots-boxes",
+  "name": "Dots & Boxes",
+  "description": "Draw lines, claim boxes, and keep your turn when you score.",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "boardSize", "label": "Board size", "help": "Auto scales with players; other options fix the board size.", "type": "select", "default": "auto", "options": [
+      { "value": "auto", "label": "Auto" }, { "value": "compact", "label": "Compact" }, { "value": "large", "label": "Large" }
+    ] },
+    { "key": "turnSeconds", "label": "Turn time", "help": "A line is chosen automatically if time expires.", "type": "number", "default": 25, "min": 10, "max": 60, "step": 5 }
+  ]
+}

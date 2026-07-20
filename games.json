@@ -40,6 +40,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/party-cards"
+    },
+    {
+      "id": "lan-party/dots-boxes",
+      "name": "Dots & Boxes",
+      "description": "Draw lines, claim boxes, and keep your turn when you score.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/dots-boxes"
     }
   ]
 }
