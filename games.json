@@ -72,6 +72,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/battleships"
+    },
+    {
+      "id": "lan-party/checkers",
+      "name": "Checkers",
+      "description": "Jump, crown kings, and clear the board.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/checkers"
     }
   ]
 }
