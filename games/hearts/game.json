@@ -1,0 +1,15 @@
+{
+  "id": "lan-party/hearts",
+  "name": "Hearts",
+  "description": "Take tricks carefully — every heart is a point against you.",
+  "minPlayers": 1,
+  "maxPlayers": 4,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "targetScore", "label": "Target score", "help": "The game ends after a hand puts someone at or above this score.", "type": "number", "default": 100, "min": 50, "max": 150, "step": 25 },
+    { "key": "turnSeconds", "label": "Turn time", "help": "Bots and timed-out players choose a random legal card.", "type": "number", "default": 22, "min": 10, "max": 45, "step": 1 }
+  ]
+}

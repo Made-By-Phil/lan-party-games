@@ -56,6 +56,14 @@
       "engine": "^0.1.0",
       "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
       "subdir": "games/reversi"
+    },
+    {
+      "id": "lan-party/hearts",
+      "name": "Hearts",
+      "description": "Take tricks carefully — every heart is a point against you.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/hearts"
     }
   ]
 }
