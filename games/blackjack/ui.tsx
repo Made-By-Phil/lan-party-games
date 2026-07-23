@@ -1,4 +1,7 @@
-// Presentational pieces shared by the phone client and the TV view.
+// ui.tsx — presentational pieces shared by the phone client and the TV view.
+// Everything renders from the PublicState the server actually broadcasts
+// (types.ts), so the two screens cannot drift apart — a hand looks the same
+// whether it is yours on a phone or the table's on the TV.
 
 import { useEffect, useState } from "react";
 import { isRed, type Card } from "./cards.ts";

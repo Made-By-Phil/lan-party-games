@@ -122,6 +122,14 @@
       "subdir": "games/poker"
     },
     {
+      "id": "lan-party/go-fish",
+      "name": "Go Fish",
+      "description": "Ask for a rank, fish the pond, and collect the most books.",
+      "engine": "^0.1.0",
+      "tarball": "https://codeload.github.com/Made-By-Phil/lan-party-games/tar.gz/main",
+      "subdir": "games/go-fish"
+    },
+    {
       "id": "lan-party/charades",
       "name": "Charades",
       "description": "Act it out. No words, no sounds, no mercy.",

@@ -1,7 +1,13 @@
-// Blackjack — phone/laptop player view.
+// client.tsx — the UI in each player's hand. Thin by design: it renders the
+// latest snapshot and sends intents; every rule lives on the server, and any
+// action the server considers illegal is simply ignored there (the disabled
+// states here are courtesy, not enforcement). The component remounts fresh
+// each round and props are new on every broadcast, so plain useState is all
+// the state management needed. Buttons are thumb-sized; nothing depends on
+// hover.
 
 import type { GameClientProps } from "lan-party/sdk";
-import "./styles.css";
+import "./styles.css"; // imported here only — the host bundles CSS globally
 import { BET_OPTIONS, type PublicSeat, type PublicState } from "./types.ts";
 import {
   CountdownPill,
