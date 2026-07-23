@@ -1,6 +1,13 @@
-// Shape of the public game state broadcast to every client. The server builds
-// it, both UIs consume it. Blackjack is played open at a party — nothing is
-// private, so there is no per-player overlay.
+// types.ts — the shape of everything Blackjack puts on the wire, declared
+// once. getPublicState() in server.ts RETURNS this type and both UIs consume
+// it, so a client can never quietly read a field the server stopped sending
+// (`npx tsc --noEmit` catches it).
+//
+// Blackjack is played open at a party — nothing is private, so there is no
+// per-player overlay and no getPlayerState. The one secret, the dealer's hole
+// card, is handled by OMISSION: the dealer's `cards` array simply doesn't
+// contain it while `holeHidden` is true. Compare go-fish/types.ts for a game
+// where every hand is hidden and a private overlay carries it.
 
 import type { Card } from "./cards.ts";
 

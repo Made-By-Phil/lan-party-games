@@ -1,0 +1,15 @@
+{
+  "id": "lan-party/go-fish",
+  "name": "Go Fish",
+  "description": "Ask for a rank, fish the pond, and collect the most books.",
+  "minPlayers": 1,
+  "maxPlayers": 6,
+  "teams": "none",
+  "tickRate": 0,
+  "displayMode": "adaptive",
+  "engine": "^0.1.0",
+  "settings": [
+    { "key": "bots", "label": "Bots", "help": "Bots fill extra seats. A lone player always gets at least one.", "type": "number", "default": 1, "min": 0, "max": 5, "step": 1 },
+    { "key": "turnSeconds", "label": "Turn time", "help": "Timed-out players ask a sensible question automatically.", "type": "number", "default": 20, "min": 8, "max": 45, "step": 1 }
+  ]
+}

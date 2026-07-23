@@ -1,4 +1,10 @@
-// Blackjack — shared visual (the TV). Whole-table overview, readable from a couch.
+// shared.tsx — the TV in the room, read from a couch: whole-table overview,
+// large type, no interaction (admin controls live in the shell chrome, not
+// here). Blackjack's displayMode is "device", so this screen is ambient — the
+// game plays fine on phones alone and this view just lets the room follow the
+// dealer's sweat. It renders the same PublicState as the phones; open
+// blackjack has no secrets beyond the hole card, which the server omits from
+// the broadcast until the dealer phase.
 
 import type { GameClientProps } from "lan-party/sdk";
 import type { PublicState } from "./types.ts";
